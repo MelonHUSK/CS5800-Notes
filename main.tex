@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue]{hyperref}
+
+% ---------- Theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ---------- Macros ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\BigO}[1]{O\left(#1\right)}
+\newcommand{\BigTheta}[1]{\Theta\left(#1\right)}
+\newcommand{\BigOmega}[1]{\Omega\left(#1\right)}
+
+% ---------- Title ----------
+\title{CS5800 Algorithms --- Notes}
+\author{Doruk Akalin}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Some text here.
+
+\begin{definition}
+An \emph{algorithm} is a finite sequence of well-defined steps that solves a problem.
+\end{definition}
+
+\begin{theorem}
+Merge sort runs in $\BigTheta{n \log n}$ time.
+\end{theorem}
+
+\begin{proof}
+The recurrence $T(n) = 2T(n/2) + \BigTheta{n}$ solves to $\BigTheta{n \log n}$ by the Master Theorem.
+\end{proof}
+
+\begin{algorithm}[h]
+\caption{Insertion Sort}
+\begin{algorithmic}[1]
+\Procedure{InsertionSort}{$A[1..n]$}
+  \For{$j \gets 2$ \textbf{to} $n$}
+    \State $key \gets A[j]$
+    \State $i \gets j - 1$
+    \While{$i > 0$ \textbf{and} $A[i] > key$}
+      \State $A[i+1] \gets A[i]$
+      \State $i \gets i - 1$
+    \EndWhile
+    \State $A[i+1] \gets key$
+  \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
